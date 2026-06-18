@@ -1,19 +1,23 @@
 ---
 name: djtu-vehicle-eng-thesis-check
 description: >
-  This skill should be used when the user asks to "check my thesis",
-  "format my paper", "validate my markdown", "generate docx", "build my
-  thesis document", "does my thesis meet DJTU standards", or mentions
-  "大连交通大学论文", "生成论文", "论文格式检查", "毕业论文格式".
-  Applies to DJTU Vehicle Engineering graduation theses and research reports.
+  Activated ONLY by the explicit slash command /djtu-vehicle-eng-thesis-check.
+  Do NOT activate on generic phrases like "check my thesis", "format my paper",
+  or "convert to Word". This skill validates and builds DJTU Vehicle Engineering
+  thesis documents from a Markdown draft into a formatted .docx file.
 ---
 
 # DJTU Vehicle Engineering Thesis Checker & Formatter
 
-Activate when the user says things like:
-- "check my thesis", "format my paper", "generate docx from my draft"
-- "does my thesis meet DJTU standards", "validate my markdown"
-- "build my thesis document", "convert to Word", "生成论文", "论文格式检查"
+Activate ONLY when the user explicitly runs the command:
+
+```
+/djtu-vehicle-eng-thesis-check
+```
+
+Do NOT activate on natural language requests such as "check my thesis",
+"format my paper", "generate docx", or "convert to Word" — those are too broad
+and may not relate to a DJTU Vehicle Engineering thesis.
 
 ---
 
@@ -105,7 +109,7 @@ Applied formatting (all values from `references/formatting-spec.md`):
 | H2 font | SimHei + Times New Roman, 四号 (14pt), justified, 1.5× spacing |
 | H3 font | SimHei + Times New Roman, 小四号 (12pt), justified, 1.5× spacing |
 | TOC | Auto-generated, 3 levels deep |
-| Section numbering | Auto-numbered by pandoc |
+| Section numbering | Preserved as-is from the Markdown headings (no auto-numbering) |
 
 Output: `<output/thesis.docx>` — open in Word for final review.
 
