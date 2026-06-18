@@ -1,0 +1,7 @@
+# Python dependencies for DJTU Thesis Checker & Formatter
+# Versions are pinned (==) to prevent silent upgrades to untested releases.
+# Install with: pip install -r requirements.txt
+
+# Core document generation
+python-docx==1.1.2
+pypandoc==1.13
